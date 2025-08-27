@@ -1,0 +1,40 @@
+﻿@page "/contacto"
+@using ConferencistasWeb.Clases
+@inject ConferencistasWeb.Servicios.ContactoService ContactoService
+
+<PageTitle>Contacto</PageTitle>
+
+<Header />
+
+<RadzenCard Class="mt-4 shadow-md p-4">
+    <h2 class="text-xl font-semibold">Contáctanos</h2>
+    
+    <RadzenTemplateForm TItem="ConferencistasWeb.Clases.Contacto" Data="@contacto" Submit="@EnviarContacto">
+
+        <RadzenTextBox @bind-Value="contacto.Nombre" Name="Nombre" Placeholder="Nombre" Style="width:100%;" />
+        <RadzenRequiredValidator Component="Nombre" Text="El nombre es obligatorio" />
+
+        <RadzenTextBox @bind-Value="contacto.Correo" Name="Correo" Placeholder="Correo" Style="width:100%;" />
+        <RadzenRequiredValidator Component="Correo" Text="El correo es obligatorio" />
+
+        <RadzenTextArea @bind-Value="contacto.Mensaje" Name="Mensaje" Placeholder="Mensaje" Style="width:100%;min-height:100px;" />
+
+        <RadzenButton ButtonType="Submit" Text="Enviar" Style="margin-top:10px;background:#2563eb;color:white;" />
+    </RadzenTemplateForm>
+</RadzenCard>
+
+<Footer />
+
+@code {
+    private ConferencistasWeb.Clases.Contacto contacto = new();
+
+    private async Task EnviarContacto(ConferencistasWeb.Clases.Contacto modelo)
+    {
+        // "modelo" contiene los datos del formulario
+        await ContactoService.EnviarMensajeAsync(modelo);
+
+        // opcional: limpiar formulario
+        contacto = new();
+    }
+}
+
